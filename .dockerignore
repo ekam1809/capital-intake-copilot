@@ -1,0 +1,10 @@
+.git
+.venv
+var
+**/__pycache__
+connector-dotnet
+infra
+power-platform
+docs
+tests
+.env
