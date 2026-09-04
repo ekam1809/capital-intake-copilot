@@ -1,0 +1,117 @@
+# Intake readiness rules. Evaluated in order by app/domain/rules.py.
+# check types: field_present, min_words, document_present, estimate_class_max,
+#              number_range, scope_keywords, assert
+# severity: blocking -> request is returned to requester as an exception
+#           warning  -> recorded, does not block
+version: "2026.1"
+rules:
+  # --- Required fields ------------------------------------------------------
+  - id: RF-001
+    category: required_field
+    check: field_present
+    path: title
+    message: Project title is required.
+  - id: RF-002
+    category: required_field
+    check: field_present
+    path: facility
+    message: Facility (e.g. compressor station or pipeline segment) is required.
+  - id: RF-003
+    category: required_field
+    check: field_present
+    path: operator
+    message: Operating company is required.
+  - id: RF-004
+    category: required_field
+    check: field_present
+    path: estimate
+    message: A cost estimate (amount, AACE class, contingency) is required.
+  - id: RF-005
+    category: required_field
+    check: field_present
+    path: target_in_service
+    severity: warning
+    message: Target in-service date is missing; schedule risk cannot be fully assessed.
+
+  # --- Required documents -----------------------------------------------------
+  - id: RD-001
+    category: required_document
+    check: document_present
+    doc_type: scope_of_work
+    message: Scope of work document is required.
+  - id: RD-002
+    category: required_document
+    check: document_present
+    doc_type: cost_estimate
+    message: Cost estimate backup (basis of estimate) is required.
+  - id: RD-003
+    category: required_document
+    check: document_present
+    doc_type: environmental_screening
+    when:
+      any:
+        - {path: attributes.water_crossings, op: gt, value: 0}
+        - {path: attributes.new_right_of_way, op: truthy}
+        - {path: attributes.wetlands, op: truthy}
+    message: Environmental screening is required for water crossings, wetlands or new right-of-way.
+  - id: RD-004
+    category: required_document
+    check: document_present
+    doc_type: regulatory_assessment
+    when: {path: attributes.regulatory_filing_required, op: truthy}
+    message: Regulatory assessment is required when a regulator filing is needed.
+  - id: RD-005
+    category: required_document
+    check: document_present
+    doc_type: risk_assessment
+    when: {path: estimate.amount_cad, op: gte, value: 1000000}
+    message: A risk assessment is required for requests of $1M or more.
+  - id: RD-006
+    category: required_document
+    check: document_present
+    doc_type: schedule
+    when: {path: attributes.outage_required, op: truthy}
+    severity: warning
+    message: Outage-dependent work should include a schedule showing the outage window.
+
+  # --- Estimate class ---------------------------------------------------------
+  - id: EC-001
+    category: estimate_class
+    check: estimate_class_max
+    max_class: 3
+    when: {path: estimate.amount_cad, op: gte, value: 5000000}
+    message: Full-funding requests of $5M or more require an AACE Class 3 (or better) estimate.
+  - id: EC-002
+    category: estimate_class
+    check: estimate_class_max
+    max_class: 4
+    when: {path: estimate, op: present}
+    message: Class 5 (order-of-magnitude) estimates cannot be used for an AFE; submit for screening instead.
+  - id: EC-003
+    category: estimate_class
+    check: number_range
+    path: estimate.contingency_pct
+    min: 0
+    max: 40
+    when: {path: estimate, op: present}
+    message: Contingency must be between 0% and 40% of the base estimate.
+
+  # --- Scope completeness ------------------------------------------------------
+  - id: SC-001
+    category: scope_completeness
+    check: min_words
+    path: description
+    min_words: 25
+    message: Description is too short to evaluate scope (minimum 25 words).
+  - id: SC-002
+    category: scope_completeness
+    check: scope_keywords
+    path: description
+    min_groups: 3
+    groups:
+      need: [failure, condition, aging, end of life, vibration, integrity, capacity, reliability, compliance, anomaly]
+      work: [install, replace, overhaul, rebuild, repair, upgrade, excavat, recoat, retrofit, inspect]
+      location: [station, segment, unit, kilometre, km, site, lateral, mainline]
+      outage_or_schedule: [outage, shutdown, window, schedule, in-service, month, quarter]
+      outcome: [restore, reduce, improve, maintain, ensure, eliminate, extend]
+    message: Scope is incomplete; describe the need, the work, the location, the schedule/outage and the expected outcome.

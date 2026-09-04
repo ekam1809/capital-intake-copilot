@@ -1,0 +1,11 @@
+# Local user directory (fictional people). In Azure this maps to Entra ID groups:
+#   requester -> sg-cic-requesters, reviewer -> sg-cic-reviewers, approver -> sg-cic-approvers-L{n}
+users:
+  - {id: u.requester, name: Riley Chen, roles: [requester]}
+  - {id: u.engineer, name: Sam Okafor, roles: [requester]}
+  - {id: u.reviewer, name: Morgan Tremblay, roles: [reviewer]}
+  - {id: u.manager, name: Avery Singh, roles: [approver, reviewer], doa_level: L1}
+  - {id: u.director, name: Jordan Leblanc, roles: [approver, reviewer], doa_level: L2}
+  - {id: u.vp, name: Casey Nakamura, roles: [approver], doa_level: L3}
+  - {id: u.evp, name: Dana Whitehorse, roles: [approver], doa_level: L4}
+  - {id: u.admin, name: Platform Admin, roles: [admin]}

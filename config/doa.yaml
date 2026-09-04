@@ -1,0 +1,9 @@
+# Delegation of authority for capital funding (synthetic, illustrative limits).
+# Approval amount = base estimate + contingency.
+currency: CAD
+levels:
+  - {level: L1, title: Area Manager, limit_cad: 500000}
+  - {level: L2, title: Director, limit_cad: 2000000}
+  - {level: L3, title: Vice President, limit_cad: 10000000}
+  - {level: L4, title: Executive VP / CFO, limit_cad: 50000000}
+  - {level: L5, title: Board of Directors, limit_cad: null}

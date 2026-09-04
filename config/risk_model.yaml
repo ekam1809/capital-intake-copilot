@@ -1,0 +1,106 @@
+# Explainable risk model. Factor score = base + sum(points of matching contributions), capped at 100.
+# Overall = sum(weight * factor score). Conditions use the same language as readiness rules.
+weights:
+  safety: 0.30
+  environmental: 0.20
+  regulatory: 0.15
+  schedule: 0.15
+  cost: 0.20
+
+bands:
+  - {name: Low, max: 30}
+  - {name: Medium, max: 50}
+  - {name: High, max: 70}
+  - {name: Critical, max: 100}
+
+factors:
+  safety:
+    base: 10
+    contributions:
+      - when: {path: attributes.high_consequence_area, op: truthy}
+        points: 25
+        reason: Work is in a high consequence area (HCA)
+      - when: {path: attributes.maop_kpa, op: gte, value: 8000}
+        points: 15
+        reason: High operating pressure (MAOP >= 8,000 kPa)
+      - when: {path: attributes.hot_work, op: truthy}
+        points: 15
+        reason: Hot work / live tie-in on pressurized equipment
+      - when: {path: attributes.asset_age_years, op: gte, value: 30}
+        points: 10
+        reason: Asset age 30 years or more
+      - when: {path: attributes.recent_incident, op: truthy}
+        points: 20
+        reason: Related incident or trip in the last 24 months
+      - when: {path: project_type, op: in, value: [compressor_replacement, compressor_overhaul]}
+        points: 5
+        reason: Rotating equipment work (lifting, isolation, energy control)
+  environmental:
+    base: 5
+    contributions:
+      - when: {path: attributes.water_crossings, op: gt, value: 0}
+        points: 25
+        reason: One or more watercourse crossings
+      - when: {path: attributes.wetlands, op: truthy}
+        points: 20
+        reason: Wetlands within the work area
+      - when: {path: attributes.species_at_risk, op: truthy}
+        points: 25
+        reason: Species-at-risk habitat present
+      - when: {path: attributes.new_right_of_way, op: truthy}
+        points: 15
+        reason: New right-of-way disturbance
+      - when: {path: attributes.emissions_increase, op: truthy}
+        points: 10
+        reason: Net increase in air emissions
+  regulatory:
+    base: 5
+    contributions:
+      - when: {path: attributes.regulatory_filing_required, op: truthy}
+        points: 30
+        reason: Regulator application/filing required before construction
+      - when: {path: attributes.indigenous_engagement_required, op: truthy}
+        points: 20
+        reason: Indigenous engagement required
+      - when: {path: attributes.open_conditions, op: gt, value: 0}
+        points: 15
+        reason: Open regulatory conditions on the facility
+      - when: {path: attributes.new_right_of_way, op: truthy}
+        points: 10
+        reason: Land rights acquisition needed
+  schedule:
+    base: 10
+    contributions:
+      - when: {path: attributes.outage_required, op: truthy}
+        points: 20
+        reason: Requires a planned outage window
+      - when: {path: attributes.long_lead_items, op: truthy}
+        points: 20
+        reason: Long-lead equipment (> 9 months)
+      - when: {path: derived.months_to_in_service, op: lt, value: 6}
+        points: 20
+        reason: Less than 6 months to target in-service
+      - when: {path: target_in_service, op: absent}
+        points: 10
+        reason: No target in-service date provided
+      - when: {path: attributes.winter_construction, op: truthy}
+        points: 10
+        reason: Winter construction window
+  cost:
+    base: 5
+    contributions:
+      - when: {path: derived.estimate_out_of_range, op: truthy}
+        points: 35
+        reason: Benchmark falls outside the estimate's AACE accuracy range
+      - when: {path: derived.variance_abs_pct, op: gte, value: 15}
+        points: 10
+        reason: Estimate differs from benchmark by 15% or more
+      - when: {path: derived.below_funding_class, op: truthy}
+        points: 20
+        reason: Estimate class too immature for full funding
+      - when: {path: estimate.amount_cad, op: gte, value: 10000000}
+        points: 15
+        reason: Request of $10M or more
+      - when: {path: estimate.contingency_pct, op: lt, value: 5}
+        points: 10
+        reason: Contingency under 5%

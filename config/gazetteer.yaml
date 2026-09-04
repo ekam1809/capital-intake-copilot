@@ -1,0 +1,36 @@
+# Gazetteer for rule-based entity extraction and resolution (fictional operators, real place names).
+operators:
+  - canonical: Prairie Gas Transmission Ltd.
+    aliases: [PGT, Prairie Gas Transmission, Prairie Gas, Prairie Gas Transmission Limited]
+  - canonical: Northern Ridge Pipelines Inc.
+    aliases: [NRP, Northern Ridge Pipelines, Northern Ridge, Northern Ridge Pipeline]
+  - canonical: Bow Valley Midstream LP
+    aliases: [BVM, Bow Valley Midstream, Bow Valley Midstream L.P.]
+
+facilities:
+  - {canonical: Station 3, aliases: [Brooks Compressor Station, Brooks CS], operator: Prairie Gas Transmission Ltd., location: Brooks}
+  - {canonical: Station 5, aliases: [Hanna Compressor Station, Hanna CS], operator: Prairie Gas Transmission Ltd., location: Hanna}
+  - {canonical: Station 7, aliases: [Drumheller Compressor Station, Drumheller CS], operator: Prairie Gas Transmission Ltd., location: Drumheller}
+  - {canonical: Station 9, aliases: [Edson Compressor Station, Edson CS], operator: Prairie Gas Transmission Ltd., location: Edson}
+  - {canonical: Station 11, aliases: [Whitecourt Compressor Station, Whitecourt CS], operator: Northern Ridge Pipelines Inc., location: Whitecourt}
+  - {canonical: Station 12, aliases: [Grande Prairie Compressor Station, Grande Prairie CS], operator: Northern Ridge Pipelines Inc., location: Grande Prairie}
+  - {canonical: Station 14, aliases: [Fort St. John Compressor Station], operator: Northern Ridge Pipelines Inc., location: Fort St. John}
+  - {canonical: Station 16, aliases: [Peace River Compressor Station], operator: Northern Ridge Pipelines Inc., location: Peace River}
+  - {canonical: Medicine Hat Mainline Segment 2, aliases: [MH Mainline Seg 2, Medicine Hat Mainline], operator: Prairie Gas Transmission Ltd., location: Medicine Hat}
+  - {canonical: Slave Lake Lateral, aliases: [SLL, Slave Lake lateral pipeline], operator: Bow Valley Midstream LP, location: Slave Lake}
+  - {canonical: Rocky Mountain House Meter Station, aliases: [RMH Meter Station], operator: Bow Valley Midstream LP, location: Rocky Mountain House}
+
+locations:
+  - {canonical: Brooks, province: Alberta}
+  - {canonical: Hanna, province: Alberta}
+  - {canonical: Drumheller, province: Alberta}
+  - {canonical: Edson, province: Alberta}
+  - {canonical: Whitecourt, province: Alberta}
+  - {canonical: Grande Prairie, province: Alberta}
+  - {canonical: Fort St. John, province: British Columbia, aliases: [Fort Saint John, Ft. St. John]}
+  - {canonical: Peace River, province: Alberta}
+  - {canonical: Medicine Hat, province: Alberta}
+  - {canonical: Slave Lake, province: Alberta}
+  - {canonical: Rocky Mountain House, province: Alberta}
+  - {canonical: Red Deer River, province: Alberta}
+  - {canonical: Sawridge Creek, province: Alberta}

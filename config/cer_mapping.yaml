@@ -1,0 +1,39 @@
+# Column mapping for Canada Energy Regulator (CER) open-data CSV exports.
+#
+# Column names differ between datasets and occasionally between releases. Open the CSV you
+# downloaded, check its header row, and edit the right-hand side values below to match.
+# The loader reports any mapped column that is missing from the file.
+#
+# Fields:
+#   id         column used to build a stable doc_id (prefix + value)
+#   title      template using {column names}
+#   date       optional date column
+#   facility / operator / location   optional columns copied to metadata (used by the knowledge graph)
+#   sections   heading -> column; each non-empty value becomes a markdown section
+datasets:
+  incidents:
+    prefix: CER-INC
+    doc_type: regulator_incident
+    id: Incident Number
+    title: "CER incident {Incident Number}: {Incident Types}"
+    date: Reported Date
+    operator: Company
+    facility: Pipeline Name
+    location: Nearest Populated Centre
+    sections:
+      What happened: What Happened
+      Why it happened: Why It Happened
+      Substance: Substance
+      Province: Province
+  conditions:
+    prefix: CER-CND
+    doc_type: regulator_condition
+    id: Condition Number
+    title: "CER condition {Condition Number} ({Instrument Number})"
+    date: Effective Date
+    operator: Company
+    facility: Project Name
+    sections:
+      Condition: Condition
+      Status: Condition Status
+      Phase: Condition Phase
