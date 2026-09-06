@@ -1,0 +1,12 @@
+doc_id,project_type,facility,year,estimate_class,estimate_cad,actual_cad,size_factor
+PRJ-CLS-0101,compressor_replacement,Station 7,2020,3,18400000,21200000,1.2
+PRJ-CLS-0102,compressor_overhaul,Station 5,2021,2,3100000,2900000,1.0
+PRJ-CLS-0103,compressor_replacement,Station 3,2022,3,22500000,23600000,1.5
+PRJ-CLS-0104,compressor_overhaul,Station 11,2020,2,2400000,2750000,0.8
+PRJ-CLS-0105,compressor_overhaul,Station 12,2023,2,3600000,3450000,1.2
+PRJ-CLS-0106,pipeline_integrity,Medicine Hat Mainline Segment 2,2022,3,6800000,8100000,1.0
+PRJ-CLS-0107,pipeline_replacement,Slave Lake Lateral,2021,3,9200000,11400000,1.0
+PRJ-CLS-0108,meter_station,Rocky Mountain House Meter Station,2022,3,4100000,3900000,1.0
+PRJ-CLS-0109,facility_expansion,Station 9,2023,3,41000000,39500000,1.0
+PRJ-CLS-0110,compressor_overhaul,Station 16,2019,3,1900000,2600000,0.6
+PRJ-CLS-0111,compressor_replacement,Station 5,2018,3,16000000,17100000,1.0

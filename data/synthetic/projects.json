@@ -1,0 +1,930 @@
+[
+  {
+    "title": "Overhaul Unit 1 at Station 3",
+    "description": "Overhaul Unit 1 at Station 3 (Brooks Compressor Station). The need is driven by asset condition and reliability on a 35 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_overhaul",
+    "facility": "Station 3",
+    "location": "Brooks, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 3345000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2027-03-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 35,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.5
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 4
+  },
+  {
+    "title": "Replace Unit 2 at Station 5",
+    "description": "Replace Unit 2 at Station 5 (Hanna Compressor Station). The need is driven by asset condition and reliability on a 42 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_replacement",
+    "facility": "Station 5",
+    "location": "Hanna, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 20965000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-04-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 42,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": true,
+      "regulatory_filing_required": true,
+      "size_factor": 1.0
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "regulatory_assessment",
+        "title": "Regulatory Assessment"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.engineer",
+    "_day_offset": 11
+  },
+  {
+    "title": "Integrity digs near Station 7",
+    "description": "Integrity digs near Station 7 (Drumheller Compressor Station). The need is driven by asset condition and reliability on a 38 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "pipeline_integrity",
+    "facility": "Station 7",
+    "location": "Drumheller, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 2777000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-05-01",
+    "attributes": {
+      "outage_required": false,
+      "asset_age_years": 38,
+      "maop_kpa": 9930,
+      "high_consequence_area": true,
+      "hot_work": true,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.2,
+      "water_crossings": 1
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "environmental_screening",
+        "title": "Environmental Screening"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 23
+  },
+  {
+    "title": "Meter run upgrade at Station 9",
+    "description": "Meter run upgrade at Station 9 (Edson Compressor Station). The need is driven by asset condition and reliability on a 20 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "meter_station",
+    "facility": "Station 9",
+    "location": "Edson, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 1593000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-06-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 20,
+      "maop_kpa": 9930,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 2.0
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.engineer",
+    "_day_offset": 32
+  },
+  {
+    "title": "Planned maintenance outage Unit 1 Station 11",
+    "description": "Planned maintenance outage Unit 1 Station 11 (Whitecourt Compressor Station). The need is driven by asset condition and reliability on a 47 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "maintenance_outage",
+    "facility": "Station 11",
+    "location": "Whitecourt, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 847000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2027-07-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 47,
+      "maop_kpa": 6620,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 0.8
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 38
+  },
+  {
+    "title": "Overhaul Unit 3 at Station 12",
+    "description": "Overhaul Unit 3 at Station 12 (Grande Prairie Compressor Station). The need is driven by asset condition and reliability on a 29 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_overhaul",
+    "facility": "Station 12",
+    "location": "Grande Prairie, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 3952000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2028-08-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 29,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.2
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "pending",
+    "_requester": "u.engineer",
+    "_day_offset": 50
+  },
+  {
+    "title": "Replace Unit 1 at Station 14",
+    "description": "Replace Unit 1 at Station 14 (Fort St. John Compressor Station). The need is driven by asset condition and reliability on a 15 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_replacement",
+    "facility": "Station 14",
+    "location": "Fort St. John, British Columbia",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 20448000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-09-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 15,
+      "maop_kpa": 9930,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": true,
+      "regulatory_filing_required": true,
+      "size_factor": 1.5
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "regulatory_assessment",
+        "title": "Regulatory Assessment"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 59
+  },
+  {
+    "title": "Integrity digs near Station 16",
+    "description": "Integrity digs near Station 16 (Peace River Compressor Station). The need is driven by asset condition and reliability on a 51 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "pipeline_integrity",
+    "facility": "Station 16",
+    "location": "Peace River, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 6468000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-10-01",
+    "attributes": {
+      "outage_required": false,
+      "asset_age_years": 51,
+      "maop_kpa": 6620,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 0.6,
+      "water_crossings": 1
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "environmental_screening",
+        "title": "Environmental Screening"
+      }
+    ],
+    "_outcome": "returned",
+    "_requester": "u.engineer",
+    "_day_offset": 64
+  },
+  {
+    "title": "Meter run upgrade at Station 3",
+    "description": "Meter run upgrade at Station 3 (Brooks Compressor Station). The need is driven by asset condition and reliability on a 35 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "meter_station",
+    "facility": "Station 3",
+    "location": "Brooks, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 562000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-11-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 35,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.5
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "rejected",
+    "_requester": "u.requester",
+    "_day_offset": 72
+  },
+  {
+    "title": "Planned maintenance outage Unit 1 Station 5",
+    "description": "Planned maintenance outage Unit 1 Station 5 (Hanna Compressor Station). The need is driven by asset condition and reliability on a 42 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "maintenance_outage",
+    "facility": "Station 5",
+    "location": "Hanna, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 872000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2028-03-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 42,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.0
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "returned",
+    "_requester": "u.engineer",
+    "_day_offset": 84
+  },
+  {
+    "title": "Overhaul Unit 1 at Station 7",
+    "description": "Overhaul Unit 1 at Station 7 (Drumheller Compressor Station). The need is driven by asset condition and reliability on a 38 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_overhaul",
+    "facility": "Station 7",
+    "location": "Drumheller, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 3380000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2027-04-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 38,
+      "maop_kpa": 9930,
+      "high_consequence_area": true,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.2
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "pending",
+    "_requester": "u.requester",
+    "_day_offset": 94
+  },
+  {
+    "title": "Replace Unit 2 at Station 9",
+    "description": "Replace Unit 2 at Station 9 (Edson Compressor Station). The need is driven by asset condition and reliability on a 20 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_replacement",
+    "facility": "Station 9",
+    "location": "Edson, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 24149000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-05-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 20,
+      "maop_kpa": 9930,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": true,
+      "regulatory_filing_required": true,
+      "size_factor": 2.0
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      }
+    ],
+    "_outcome": "incomplete",
+    "_requester": "u.engineer",
+    "_day_offset": 101
+  },
+  {
+    "title": "Integrity digs near Station 11",
+    "description": "Integrity digs near Station 11 (Whitecourt Compressor Station). The need is driven by asset condition and reliability on a 47 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "pipeline_integrity",
+    "facility": "Station 11",
+    "location": "Whitecourt, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 3455000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-06-01",
+    "attributes": {
+      "outage_required": false,
+      "asset_age_years": 47,
+      "maop_kpa": 6620,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 0.8,
+      "water_crossings": 1
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "environmental_screening",
+        "title": "Environmental Screening"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 113
+  },
+  {
+    "title": "Meter run upgrade at Station 12",
+    "description": "Meter run upgrade at Station 12 (Grande Prairie Compressor Station). The need is driven by asset condition and reliability on a 29 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "meter_station",
+    "facility": "Station 12",
+    "location": "Grande Prairie, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 759000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-07-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 29,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.2
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      }
+    ],
+    "_outcome": "incomplete",
+    "_requester": "u.engineer",
+    "_day_offset": 117
+  },
+  {
+    "title": "Planned maintenance outage Unit 1 Station 14",
+    "description": "Planned maintenance outage Unit 1 Station 14 (Fort St. John Compressor Station). The need is driven by asset condition and reliability on a 15 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "maintenance_outage",
+    "facility": "Station 14",
+    "location": "Fort St. John, British Columbia",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 642000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2027-08-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 15,
+      "maop_kpa": 9930,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.5
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "pending",
+    "_requester": "u.requester",
+    "_day_offset": 126
+  },
+  {
+    "title": "Overhaul Unit 1 at Station 16",
+    "description": "Overhaul Unit 1 at Station 16 (Peace River Compressor Station). The need is driven by asset condition and reliability on a 51 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_overhaul",
+    "facility": "Station 16",
+    "location": "Peace River, Alberta",
+    "operator": "Northern Ridge Pipelines Inc.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 2671000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2028-09-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 51,
+      "maop_kpa": 6620,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 0.6
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "pending",
+    "_requester": "u.engineer",
+    "_day_offset": 140
+  },
+  {
+    "title": "Replace Unit 1 at Station 3",
+    "description": "Replace Unit 1 at Station 3 (Brooks Compressor Station). The need is driven by asset condition and reliability on a 35 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "compressor_replacement",
+    "facility": "Station 3",
+    "location": "Brooks, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 21140000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-10-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 35,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": true,
+      "regulatory_filing_required": true,
+      "size_factor": 1.5
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "regulatory_assessment",
+        "title": "Regulatory Assessment"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.requester",
+    "_day_offset": 146
+  },
+  {
+    "title": "Integrity digs near Station 5",
+    "description": "Integrity digs near Station 5 (Hanna Compressor Station). The need is driven by asset condition and reliability on a 42 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "pipeline_integrity",
+    "facility": "Station 5",
+    "location": "Hanna, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 3631000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2028-11-01",
+    "attributes": {
+      "outage_required": false,
+      "asset_age_years": 42,
+      "maop_kpa": 8450,
+      "high_consequence_area": false,
+      "hot_work": true,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.0,
+      "water_crossings": 1
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      },
+      {
+        "doc_type": "environmental_screening",
+        "title": "Environmental Screening"
+      }
+    ],
+    "_outcome": "returned",
+    "_requester": "u.engineer",
+    "_day_offset": 155
+  },
+  {
+    "title": "Meter run upgrade at Station 7",
+    "description": "Meter run upgrade at Station 7 (Drumheller Compressor Station). The need is driven by asset condition and reliability on a 38 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "meter_station",
+    "facility": "Station 7",
+    "location": "Drumheller, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 1702000.0,
+      "estimate_class": 3,
+      "contingency_pct": 12.0
+    },
+    "target_in_service": "2027-03-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 38,
+      "maop_kpa": 9930,
+      "high_consequence_area": true,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 1.2
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "rejected",
+    "_requester": "u.requester",
+    "_day_offset": 164
+  },
+  {
+    "title": "Planned maintenance outage Unit 2 Station 9",
+    "description": "Planned maintenance outage Unit 2 Station 9 (Edson Compressor Station). The need is driven by asset condition and reliability on a 20 year old asset. Work will replace or repair worn components at the station during a planned outage window in the next construction season, to restore reliability and maintain firm service for shippers.",
+    "project_type": "maintenance_outage",
+    "facility": "Station 9",
+    "location": "Edson, Alberta",
+    "operator": "Prairie Gas Transmission Ltd.",
+    "business_unit": "Gas Transmission Operations",
+    "estimate": {
+      "amount_cad": 218000.0,
+      "estimate_class": 2,
+      "contingency_pct": 8.0
+    },
+    "target_in_service": "2028-04-01",
+    "attributes": {
+      "outage_required": true,
+      "asset_age_years": 20,
+      "maop_kpa": 9930,
+      "high_consequence_area": false,
+      "hot_work": false,
+      "long_lead_items": false,
+      "regulatory_filing_required": false,
+      "size_factor": 2.0
+    },
+    "documents": [
+      {
+        "doc_type": "scope_of_work",
+        "title": "Scope Of Work"
+      },
+      {
+        "doc_type": "cost_estimate",
+        "title": "Cost Estimate"
+      },
+      {
+        "doc_type": "risk_assessment",
+        "title": "Risk Assessment"
+      },
+      {
+        "doc_type": "schedule",
+        "title": "Schedule"
+      }
+    ],
+    "_outcome": "approved",
+    "_requester": "u.engineer",
+    "_day_offset": 175
+  }
+]
