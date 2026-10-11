@@ -1,0 +1,56 @@
+// Portfolio Health measures (paste into Tabular Editor or the DAX query view; table: _Measures)
+
+MEASURE '_Measures'[Requests] = COUNTROWS ( fact_requests )
+MEASURE '_Measures'[Pipeline Amount] = SUM ( fact_requests[approval_amount_cad] )
+MEASURE '_Measures'[Requests In Flight] =
+    CALCULATE ( [Requests], NOT fact_requests[state] IN { "approved", "rejected" } )
+MEASURE '_Measures'[Pending Approval Amount] =
+    CALCULATE ( [Pipeline Amount], fact_requests[state] = "pending_approval" )
+MEASURE '_Measures'[Approved Amount] =
+    CALCULATE ( [Pipeline Amount], fact_requests[state] = "approved" )
+MEASURE '_Measures'[Approval Rate] =
+    DIVIDE (
+        CALCULATE ( [Requests], fact_requests[state] = "approved" ),
+        CALCULATE ( [Requests], fact_requests[state] IN { "approved", "rejected" } )
+    )
+MEASURE '_Measures'[Median Cycle Time (h)] =
+    MEDIANX ( FILTER ( fact_requests, NOT ISBLANK ( fact_requests[decision_hours] ) ), fact_requests[decision_hours] )
+MEASURE '_Measures'[P90 Cycle Time (h)] =
+    PERCENTILEX.INC ( FILTER ( fact_requests, NOT ISBLANK ( fact_requests[decision_hours] ) ), fact_requests[decision_hours], 0.9 )
+MEASURE '_Measures'[Requests With Exceptions] =
+    CALCULATE (
+        DISTINCTCOUNT ( fact_transitions[request_id] ),
+        fact_transitions[to_state] = "returned",
+        fact_transitions[actor_type] <> "human"
+    )
+MEASURE '_Measures'[Exception Rate] = DIVIDE ( [Requests With Exceptions], [Requests] )
+MEASURE '_Measures'[Open Exceptions] = COUNTROWS ( fact_exceptions )
+MEASURE '_Measures'[Approvals By DOA] =
+    CALCULATE (
+        COUNTROWS ( fact_decisions ),
+        fact_decisions[decision] = "approve",
+        USERELATIONSHIP ( fact_decisions[doa_level], dim_doa_level[level] )
+    )
+MEASURE '_Measures'[Approved Spend By Risk Band] =
+    CALCULATE ( [Approved Amount], NOT ISBLANK ( fact_requests[risk_band] ) )
+MEASURE '_Measures'[Avg Risk Score] = AVERAGE ( fact_requests[risk_score] )
+MEASURE '_Measures'[Estimates Outside AACE Range] =
+    CALCULATE ( [Requests], fact_requests[estimate_within_range] = "False" )
+MEASURE '_Measures'[AI Guardrail Returns] =
+    CALCULATE (
+        COUNTROWS ( fact_transitions ),
+        fact_transitions[actor_id] = "system:guardrail",
+        fact_transitions[to_state] = "returned"
+    )
+MEASURE '_Measures'[Telemetry-Initiated Requests] =
+    CALCULATE ( [Requests], fact_requests[source] = "telemetry" )
+MEASURE '_Measures'[Approvals Above Own Limit (should be 0)] =
+    COUNTROWS (
+        FILTER (
+            ADDCOLUMNS (
+                FILTER ( fact_decisions, fact_decisions[decision] = "approve" ),
+                "limit", LOOKUPVALUE ( dim_doa_level[limit_cad], dim_doa_level[level], fact_decisions[doa_level] )
+            ),
+            NOT ISBLANK ( [limit] ) && fact_decisions[amount_cad] > [limit]
+        )
+    )
