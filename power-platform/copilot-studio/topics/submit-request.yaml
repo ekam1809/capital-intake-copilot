@@ -1,0 +1,114 @@
+# Copilot Studio topic (code view YAML) — Submit a capital request.
+# Import: Copilot Studio > Topics > + Add a topic > From blank > ... > Open code editor, paste, then
+# re-bind the connector action to your "Capital Intake Copilot" connection reference.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Submit capital request
+    triggerQueries:
+      - submit a capital request
+      - I need funding for a project
+      - start a new AFE
+      - request capital for a compressor replacement
+      - new capital project intake
+
+  actions:
+    - kind: SendActivity
+      id: intro
+      activity: I'll collect the basics, run readiness checks and route it for review. Nothing is approved by me; approvals happen in Teams by an authorized approver.
+
+    - kind: Question
+      id: askTitle
+      interruptionPolicy:
+        allowInterruption: true
+      variable: Topic.Title
+      prompt: What's the project title? (e.g. "Replace compressor Unit 2 at Station 7")
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askFacility
+      variable: Topic.Facility
+      prompt: Which facility or pipeline segment?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askType
+      variable: Topic.ProjectType
+      prompt: What type of project is it?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: compressor_replacement
+              displayName: Compressor replacement
+            - id: compressor_overhaul
+              displayName: Compressor overhaul
+            - id: pipeline_integrity
+              displayName: Pipeline integrity
+            - id: pipeline_replacement
+              displayName: Pipeline replacement
+            - id: meter_station
+              displayName: Meter station
+            - id: maintenance_outage
+              displayName: Maintenance outage
+
+    - kind: Question
+      id: askDescription
+      variable: Topic.Description
+      prompt: Describe the need, the work, the location, the outage/schedule and the expected outcome.
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askAmount
+      variable: Topic.Amount
+      prompt: What is the base cost estimate in CAD (before contingency)?
+      entity: MoneyPrebuiltEntity
+
+    - kind: Question
+      id: askClass
+      variable: Topic.EstimateClass
+      prompt: What AACE estimate class is it (1 = most defined, 5 = order of magnitude)?
+      entity: NumberPrebuiltEntity
+
+    - kind: InvokeConnectorAction
+      id: callSubmit
+      connectionReference: cr_capitalintakecopilot
+      connectionProperties:
+        mode: Invoker
+      operationId: SubmitRequest
+      input:
+        binding:
+          X-User-Id: =System.User.Id
+          process: true
+          body: |-
+            ={
+              title: Topic.Title,
+              facility: Topic.Facility,
+              project_type: Topic.ProjectType,
+              description: Topic.Description,
+              estimate: { amount_cad: Topic.Amount, estimate_class: Topic.EstimateClass, contingency_pct: 12 }
+            }
+      output:
+        binding:
+          id: Topic.RequestId
+          state: Topic.State
+          exceptions: Topic.Exceptions
+
+    - kind: ConditionGroup
+      id: branchOnState
+      conditions:
+        - id: returned
+          condition: =Topic.State = "returned"
+          actions:
+            - kind: SendActivity
+              id: sayReturned
+              activity: |-
+                I created {Topic.RequestId}, but it isn't ready yet. Please fix these items and resubmit:
+                {Concat(Topic.Exceptions, "- " & message, Char(10))}
+      elseActions:
+        - kind: SendActivity
+          id: sayPending
+          activity: Done. {Topic.RequestId} is now **{Topic.State}**. The Decision Summary and AFE draft are attached to the request, and the approver will get a Teams card.

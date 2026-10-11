@@ -1,0 +1,93 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        { "type": "TextBlock", "text": "Capital funding approval", "weight": "Bolder", "size": "Medium" },
+        { "type": "TextBlock", "text": "${title}", "wrap": true, "spacing": "None" },
+        { "type": "TextBlock", "text": "${requestId} · ${facility}", "isSubtle": true, "spacing": "None", "wrap": true }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Amount (incl. contingency)", "value": "${amountDisplay}" },
+        { "title": "AACE estimate class", "value": "Class ${estimateClass}" },
+        { "title": "Required approval level", "value": "${requiredDoaLevel}" },
+        { "title": "Risk", "value": "${riskBand} (${riskScore}/100)" },
+        { "title": "Estimate vs benchmark", "value": "${varianceDisplay}" },
+        { "title": "Requested by", "value": "${requesterName}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Top risk drivers",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${riskDrivers}",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Evidence highlights (cited)",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${evidenceHighlights}",
+      "wrap": true,
+      "spacing": "Small",
+      "maxLines": 8
+    },
+    {
+      "type": "TextBlock",
+      "text": "Drafted by the intake assistant for your review. The assistant cannot approve; your decision is recorded in the tamper-evident audit log.",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "spacing": "Medium"
+    },
+    {
+      "type": "Input.Text",
+      "id": "comment",
+      "label": "Comment (required to reject or return)",
+      "isMultiline": true,
+      "maxLength": 2000,
+      "placeholder": "Reason, conditions or requested changes"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "style": "positive",
+      "data": { "decision": "approve", "requestId": "${requestId}" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Return for changes",
+      "data": { "decision": "return", "requestId": "${requestId}" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Reject",
+      "style": "destructive",
+      "data": { "decision": "reject", "requestId": "${requestId}" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open Decision Summary",
+      "url": "${decisionSummaryUrl}"
+    }
+  ]
+}

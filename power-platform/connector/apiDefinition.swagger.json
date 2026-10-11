@@ -1,0 +1,265 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Capital Intake Copilot",
+    "description": "Submit capital project requests, check status, query cited evidence and record human approval decisions. Calls go through the secured .NET gateway.",
+    "version": "1.0.0",
+    "contact": { "name": "Capital Intake Copilot maintainers" }
+  },
+  "host": "REPLACE-WITH-GATEWAY-HOST",
+  "basePath": "/api",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "api_key": { "type": "apiKey", "in": "header", "name": "X-Api-Key" }
+  },
+  "security": [{ "api_key": [] }],
+  "parameters": {
+    "UserId": {
+      "name": "X-User-Id",
+      "in": "header",
+      "required": true,
+      "type": "string",
+      "x-ms-summary": "Acting user",
+      "description": "User id of the person performing the action (e.g. the Teams approval responder)."
+    },
+    "RequestId": {
+      "name": "request_id",
+      "in": "path",
+      "required": true,
+      "type": "string",
+      "x-ms-summary": "Request ID",
+      "x-ms-url-encoding": "single"
+    }
+  },
+  "paths": {
+    "/requests": {
+      "post": {
+        "operationId": "SubmitRequest",
+        "summary": "Submit a capital project request",
+        "description": "Creates a request. Set process=true to run readiness, evidence, scoring and drafting immediately.",
+        "parameters": [
+          { "$ref": "#/parameters/UserId" },
+          { "name": "process", "in": "query", "type": "boolean", "default": true, "x-ms-summary": "Process now" },
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/RequestCreate" } }
+        ],
+        "responses": {
+          "201": { "description": "Created", "schema": { "$ref": "#/definitions/ProjectRequest" } },
+          "403": { "description": "Caller lacks the requester role" }
+        }
+      },
+      "get": {
+        "operationId": "ListRequests",
+        "summary": "List requests",
+        "parameters": [
+          { "$ref": "#/parameters/UserId" },
+          {
+            "name": "state", "in": "query", "type": "string", "required": false, "x-ms-summary": "State",
+            "enum": ["submitted", "returned", "pending_approval", "approved", "rejected"]
+          }
+        ],
+        "responses": {
+          "200": { "description": "OK", "schema": { "type": "array", "items": { "$ref": "#/definitions/RequestSummary" } } }
+        }
+      }
+    },
+    "/requests/{request_id}/status": {
+      "get": {
+        "operationId": "GetRequestStatus",
+        "summary": "Get request status",
+        "description": "State, required approval level, risk band and open exceptions.",
+        "parameters": [{ "$ref": "#/parameters/UserId" }, { "$ref": "#/parameters/RequestId" }],
+        "responses": {
+          "200": { "description": "OK", "schema": { "$ref": "#/definitions/RequestStatus" } },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/requests/{request_id}/process": {
+      "post": {
+        "operationId": "ProcessRequest",
+        "summary": "Run the AI intake pipeline",
+        "parameters": [{ "$ref": "#/parameters/UserId" }, { "$ref": "#/parameters/RequestId" }],
+        "responses": { "200": { "description": "OK" }, "409": { "description": "Request is not in submitted state" } }
+      }
+    },
+    "/requests/{request_id}/decision": {
+      "post": {
+        "operationId": "DecideRequest",
+        "summary": "Record a human approval decision",
+        "description": "Approve, reject or return. Enforces role, delegation of authority and segregation of duties.",
+        "parameters": [
+          { "$ref": "#/parameters/UserId" },
+          { "$ref": "#/parameters/RequestId" },
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/DecisionBody" } }
+        ],
+        "responses": {
+          "200": { "description": "Decision recorded", "schema": { "$ref": "#/definitions/RequestSummary" } },
+          "403": { "description": "Denied (role, DOA limit or segregation of duties)" },
+          "409": { "description": "Request is not pending approval" }
+        }
+      }
+    },
+    "/requests/{request_id}/drafts/decision-summary": {
+      "get": {
+        "operationId": "GetDecisionSummary",
+        "summary": "Get the Decision Summary (markdown)",
+        "produces": ["text/plain"],
+        "parameters": [{ "$ref": "#/parameters/UserId" }, { "$ref": "#/parameters/RequestId" }],
+        "responses": { "200": { "description": "Markdown", "schema": { "type": "string" } } }
+      }
+    },
+    "/requests/{request_id}/drafts/afe": {
+      "get": {
+        "operationId": "GetAfe",
+        "summary": "Get the AFE draft (markdown)",
+        "produces": ["text/plain"],
+        "parameters": [{ "$ref": "#/parameters/UserId" }, { "$ref": "#/parameters/RequestId" }],
+        "responses": { "200": { "description": "Markdown", "schema": { "type": "string" } } }
+      }
+    },
+    "/ask": {
+      "post": {
+        "operationId": "AskEvidence",
+        "summary": "Ask about evidence",
+        "description": "Answers from regulatory filings and project records with citations; refuses approval requests and out-of-scope questions.",
+        "parameters": [
+          { "$ref": "#/parameters/UserId" },
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/AskBody" } }
+        ],
+        "responses": { "200": { "description": "OK", "schema": { "$ref": "#/definitions/AskResult" } } }
+      }
+    },
+    "/requests/{request_id}/audit": {
+      "get": {
+        "operationId": "GetAuditTrail",
+        "summary": "Get the audit trail for a request",
+        "parameters": [{ "$ref": "#/parameters/UserId" }, { "$ref": "#/parameters/RequestId" }],
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  },
+  "definitions": {
+    "CostEstimate": {
+      "type": "object",
+      "required": ["amount_cad", "estimate_class"],
+      "properties": {
+        "amount_cad": { "type": "number", "x-ms-summary": "Base estimate (CAD)" },
+        "estimate_class": { "type": "integer", "minimum": 1, "maximum": 5, "x-ms-summary": "AACE class" },
+        "contingency_pct": { "type": "number", "x-ms-summary": "Contingency %" },
+        "basis": { "type": "string", "x-ms-summary": "Basis of estimate" }
+      }
+    },
+    "AttachedDocument": {
+      "type": "object",
+      "required": ["doc_type", "title"],
+      "properties": {
+        "doc_type": {
+          "type": "string",
+          "enum": ["scope_of_work", "cost_estimate", "risk_assessment", "environmental_screening",
+                   "regulatory_assessment", "schedule", "business_case", "telemetry_report", "drawings", "other"]
+        },
+        "title": { "type": "string" },
+        "uri": { "type": "string" }
+      }
+    },
+    "RequestCreate": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "x-ms-summary": "Title" },
+        "description": { "type": "string", "x-ms-summary": "Scope description" },
+        "project_type": {
+          "type": "string",
+          "enum": ["compressor_replacement", "compressor_overhaul", "pipeline_integrity", "pipeline_replacement",
+                   "meter_station", "facility_expansion", "maintenance_outage", "other"]
+        },
+        "facility": { "type": "string" },
+        "location": { "type": "string" },
+        "operator": { "type": "string" },
+        "business_unit": { "type": "string" },
+        "target_in_service": { "type": "string", "format": "date" },
+        "estimate": { "$ref": "#/definitions/CostEstimate" },
+        "attributes": { "type": "object", "x-ms-summary": "Risk attributes" },
+        "documents": { "type": "array", "items": { "$ref": "#/definitions/AttachedDocument" } }
+      }
+    },
+    "ProjectRequest": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "state": { "type": "string" },
+        "exceptions": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "RequestSummary": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "facility": { "type": "string" },
+        "state": { "type": "string" },
+        "approval_amount": { "type": "number" },
+        "risk_band": { "type": "string" },
+        "required_doa_level": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "RequestStatus": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "state": { "type": "string" },
+        "approval_amount": { "type": "number" },
+        "risk_band": { "type": "string" },
+        "required_doa_level": { "type": "string" },
+        "open_exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_id": { "type": "string" },
+              "severity": { "type": "string" },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "DecisionBody": {
+      "type": "object",
+      "required": ["decision"],
+      "properties": {
+        "decision": { "type": "string", "enum": ["approve", "reject", "return"] },
+        "comment": { "type": "string" }
+      }
+    },
+    "AskBody": {
+      "type": "object",
+      "required": ["question"],
+      "properties": { "question": { "type": "string" } }
+    },
+    "AskResult": {
+      "type": "object",
+      "properties": {
+        "answer": { "type": "string" },
+        "refused": { "type": "boolean" },
+        "category": { "type": "string" },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chunk_id": { "type": "string" },
+              "doc_id": { "type": "string" },
+              "title": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

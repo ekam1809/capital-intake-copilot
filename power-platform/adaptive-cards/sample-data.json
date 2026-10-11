@@ -1,0 +1,15 @@
+{
+  "requestId": "CPR-7BA4A253",
+  "title": "Replace compressor Unit 2 at Station 7",
+  "facility": "Station 7 (Drumheller, Alberta)",
+  "amountDisplay": "$27,440,000",
+  "estimateClass": 3,
+  "requiredDoaLevel": "L4 (Executive VP / CFO)",
+  "riskBand": "High",
+  "riskScore": 50.8,
+  "varianceDisplay": "-4.5% (within Class 3 range)",
+  "requesterName": "Riley Chen",
+  "riskDrivers": "Safety 100: HCA, MAOP ≥ 8,000 kPa, hot work, 2023 vibration trip. Regulatory 55: filing + Indigenous engagement. Schedule 50: outage window, long-lead turbine.",
+  "evidenceHighlights": "• Unit 2 tripped on 11.2 mm/s vibration in March 2023 [INC-2023-017#1]\n• Station 7 Unit 1 replacement finished 15.2% over estimate due to late turbine delivery [PRJ-CLS-0101#2]\n• Company committed to fix the Unit 2 noise exceedance in this project [CER-COMP-2024-003#2]",
+  "decisionSummaryUrl": "https://example.invalid/requests/CPR-7BA4A253/drafts/decision-summary"
+}

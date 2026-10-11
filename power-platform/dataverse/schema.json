@@ -1,0 +1,88 @@
+{
+  "$comment": "Dataverse table definitions (publisher prefix cic). Create in a solution via the maker portal or pac CLI. Column types use Dataverse names.",
+  "publisherPrefix": "cic",
+  "tables": [
+    {
+      "logicalName": "cic_capitalrequest",
+      "displayName": "Capital Request",
+      "pluralName": "Capital Requests",
+      "ownership": "UserOwned",
+      "primaryName": { "logicalName": "cic_title", "type": "Text", "maxLength": 300 },
+      "columns": [
+        { "logicalName": "cic_requestid", "displayName": "Request ID", "type": "Text", "maxLength": 32, "required": true, "alternateKey": true },
+        { "logicalName": "cic_facility", "displayName": "Facility", "type": "Text", "maxLength": 200 },
+        { "logicalName": "cic_operator", "displayName": "Operator", "type": "Text", "maxLength": 200 },
+        { "logicalName": "cic_projecttype", "displayName": "Project Type", "type": "Choice",
+          "options": ["compressor_replacement", "compressor_overhaul", "pipeline_integrity", "pipeline_replacement", "meter_station", "facility_expansion", "maintenance_outage", "other"] },
+        { "logicalName": "cic_state", "displayName": "State", "type": "Choice",
+          "options": ["submitted", "readiness_checked", "evidence_gathered", "scored", "drafted", "pending_approval", "approved", "rejected", "returned"] },
+        { "logicalName": "cic_baseestimate", "displayName": "Base Estimate (CAD)", "type": "Currency" },
+        { "logicalName": "cic_contingencypct", "displayName": "Contingency %", "type": "Decimal", "precision": 2 },
+        { "logicalName": "cic_approvalamount", "displayName": "Approval Amount (CAD)", "type": "Currency" },
+        { "logicalName": "cic_estimateclass", "displayName": "AACE Estimate Class", "type": "WholeNumber", "min": 1, "max": 5 },
+        { "logicalName": "cic_requireddoalevel", "displayName": "Required DOA Level", "type": "Choice", "options": ["L1", "L2", "L3", "L4", "L5"] },
+        { "logicalName": "cic_riskscore", "displayName": "Risk Score", "type": "Decimal", "precision": 1 },
+        { "logicalName": "cic_riskband", "displayName": "Risk Band", "type": "Choice", "options": ["Low", "Medium", "High", "Critical"] },
+        { "logicalName": "cic_source", "displayName": "Source", "type": "Choice", "options": ["manual", "telemetry", "power_pages"] },
+        { "logicalName": "cic_targetinservice", "displayName": "Target In-Service", "type": "DateOnly" },
+        { "logicalName": "cic_decisionsummaryurl", "displayName": "Decision Summary URL", "type": "Url" },
+        { "logicalName": "cic_requester", "displayName": "Requester", "type": "Lookup", "target": "systemuser" }
+      ]
+    },
+    {
+      "logicalName": "cic_approval",
+      "displayName": "Approval",
+      "pluralName": "Approvals",
+      "ownership": "OrganizationOwned",
+      "primaryName": { "logicalName": "cic_name", "type": "Text", "maxLength": 100 },
+      "columns": [
+        { "logicalName": "cic_requestid", "displayName": "Request ID", "type": "Text", "maxLength": 32, "required": true },
+        { "logicalName": "cic_capitalrequest", "displayName": "Capital Request", "type": "Lookup", "target": "cic_capitalrequest" },
+        { "logicalName": "cic_status", "displayName": "Status", "type": "Choice", "options": ["card_sent", "approve", "reject", "return", "denied_by_policy", "expired"] },
+        { "logicalName": "cic_approverupn", "displayName": "Approver UPN", "type": "Text", "maxLength": 200 },
+        { "logicalName": "cic_doalevel", "displayName": "DOA Level", "type": "Choice", "options": ["L1", "L2", "L3", "L4", "L5"] },
+        { "logicalName": "cic_amount", "displayName": "Amount (CAD)", "type": "Currency" },
+        { "logicalName": "cic_comment", "displayName": "Comment", "type": "Multiline", "maxLength": 2000 },
+        { "logicalName": "cic_decidedon", "displayName": "Decided On", "type": "DateTime" },
+        { "logicalName": "cic_auditseq", "displayName": "Audit Log Sequence", "type": "WholeNumber" }
+      ]
+    },
+    {
+      "logicalName": "cic_exception",
+      "displayName": "Readiness Exception",
+      "pluralName": "Readiness Exceptions",
+      "ownership": "OrganizationOwned",
+      "primaryName": { "logicalName": "cic_message", "type": "Text", "maxLength": 500 },
+      "columns": [
+        { "logicalName": "cic_capitalrequest", "displayName": "Capital Request", "type": "Lookup", "target": "cic_capitalrequest", "required": true },
+        { "logicalName": "cic_ruleid", "displayName": "Rule ID", "type": "Text", "maxLength": 16 },
+        { "logicalName": "cic_severity", "displayName": "Severity", "type": "Choice", "options": ["blocking", "warning"] },
+        { "logicalName": "cic_category", "displayName": "Category", "type": "Choice", "options": ["required_field", "required_document", "estimate_class", "scope_completeness", "guardrail"] },
+        { "logicalName": "cic_resolved", "displayName": "Resolved", "type": "Boolean" },
+        { "logicalName": "cic_resolvedon", "displayName": "Resolved On", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "cic_doaapprover",
+      "displayName": "DOA Approver",
+      "pluralName": "DOA Approvers",
+      "ownership": "OrganizationOwned",
+      "primaryName": { "logicalName": "cic_name", "type": "Text", "maxLength": 200 },
+      "columns": [
+        { "logicalName": "cic_upn", "displayName": "UPN", "type": "Text", "maxLength": 200, "required": true },
+        { "logicalName": "cic_userid", "displayName": "API User ID", "type": "Text", "maxLength": 64, "required": true },
+        { "logicalName": "cic_level", "displayName": "DOA Level", "type": "Choice", "options": ["L1", "L2", "L3", "L4", "L5"] },
+        { "logicalName": "cic_limitcad", "displayName": "Limit (CAD)", "type": "Currency" }
+      ]
+    }
+  ],
+  "security": {
+    "roles": [
+      { "name": "CIC Requester", "privileges": { "cic_capitalrequest": "User: Create/Read/Write", "cic_exception": "Org: Read" } },
+      { "name": "CIC Reviewer", "privileges": { "cic_capitalrequest": "Org: Read", "cic_exception": "Org: Read/Write" } },
+      { "name": "CIC Approver", "privileges": { "cic_capitalrequest": "Org: Read", "cic_approval": "Org: Read" } },
+      { "name": "CIC Flow Service", "privileges": { "cic_approval": "Org: Create/Read/Write", "cic_doaapprover": "Org: Read" } }
+    ],
+    "notes": "Approval decisions are written only by the flow service principal after the API accepts them; approvers have read-only access to cic_approval so they cannot edit a recorded decision."
+  }
+}

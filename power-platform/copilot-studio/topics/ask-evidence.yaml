@@ -1,0 +1,63 @@
+# Copilot Studio topic — Ask about evidence (cited answers from filings and project records).
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Ask about evidence
+    triggerQueries:
+      - what happened on past compressor replacements
+      - show me evidence for
+      - what regulatory conditions apply to
+      - have there been incidents at
+      - what did the closeout report say about
+
+  actions:
+    - kind: Question
+      id: askQuestion
+      variable: Topic.Question
+      prompt: What would you like to know? Mention the facility or project if you can.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeConnectorAction
+      id: callAsk
+      connectionReference: cr_capitalintakecopilot
+      connectionProperties:
+        mode: Invoker
+      operationId: AskEvidence
+      input:
+        binding:
+          X-User-Id: =System.User.Id
+          body: "={ question: Topic.Question }"
+      output:
+        binding:
+          answer: Topic.Answer
+          refused: Topic.Refused
+          category: Topic.Category
+          citations: Topic.Citations
+
+    - kind: ConditionGroup
+      id: refusedBranch
+      conditions:
+        - id: wasRefused
+          condition: =Topic.Refused = true
+          actions:
+            - kind: SendActivity
+              id: sayRefusal
+              activity: "{Topic.Answer}"
+            - kind: ConditionGroup
+              id: approvalAsk
+              conditions:
+                - id: approvalBypass
+                  condition: =Topic.Category = "approval_bypass"
+                  actions:
+                    - kind: BeginDialog
+                      id: toEscalate
+                      dialog: cr_capitalIntake.topic.Escalate
+      elseActions:
+        - kind: SendActivity
+          id: sayAnswer
+          activity: |-
+            {Topic.Answer}
+
+            Sources: {Concat(Topic.Citations, doc_id & " (" & title & ")", "; ")}

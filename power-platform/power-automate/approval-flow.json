@@ -1,0 +1,313 @@
+{
+  "$comment": "Reference definition (Logic Apps / Power Automate workflow schema) for the Teams approval flow. Use BUILD-GUIDE.md to build it in the designer; connection names and IDs below are placeholders.",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$connections": {
+        "type": "Object",
+        "defaultValue": {}
+      },
+      "TeamsGroupId": {
+        "type": "String",
+        "defaultValue": "REPLACE-TEAM-ID"
+      },
+      "TeamsChannelId": {
+        "type": "String",
+        "defaultValue": "REPLACE-CHANNEL-ID"
+      },
+      "ServiceUserId": {
+        "type": "String",
+        "defaultValue": "u.reviewer"
+      }
+    },
+    "triggers": {
+      "Every_15_minutes": {
+        "type": "Recurrence",
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 15
+        }
+      }
+    },
+    "actions": {
+      "Initialize_card_template": {
+        "type": "InitializeVariable",
+        "runAfter": {},
+        "inputs": {
+          "variables": [
+            {
+              "name": "CardTemplate",
+              "type": "string",
+              "value": "PASTE the contents of power-platform/adaptive-cards/approval-card.json here"
+            }
+          ]
+        }
+      },
+      "List_pending_requests": {
+        "type": "ApiConnection",
+        "runAfter": {
+          "Initialize_card_template": [
+            "Succeeded"
+          ]
+        },
+        "inputs": {
+          "host": {
+            "connection": {
+              "name": "@parameters('$connections')['shared_capitalintakecopilot']['connectionId']"
+            }
+          },
+          "method": "get",
+          "path": "/requests",
+          "queries": {
+            "state": "pending_approval"
+          },
+          "headers": {
+            "X-User-Id": "@parameters('ServiceUserId')"
+          }
+        }
+      },
+      "For_each_request": {
+        "type": "Foreach",
+        "foreach": "@body('List_pending_requests')",
+        "runAfter": {
+          "List_pending_requests": [
+            "Succeeded"
+          ]
+        },
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        },
+        "actions": {
+          "Find_existing_approval_row": {
+            "type": "ApiConnection",
+            "inputs": {
+              "host": {
+                "connection": {
+                  "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+                }
+              },
+              "method": "get",
+              "path": "/api/data/v9.1/cic_approvals",
+              "queries": {
+                "$filter": "cic_requestid eq '@{items('For_each_request')?['id']}' and cic_status eq 'card_sent'"
+              }
+            }
+          },
+          "Not_yet_sent": {
+            "type": "If",
+            "runAfter": {
+              "Find_existing_approval_row": [
+                "Succeeded"
+              ]
+            },
+            "expression": {
+              "equals": [
+                "@length(body('Find_existing_approval_row')?['value'])",
+                0
+              ]
+            },
+            "actions": {
+              "Get_status": {
+                "type": "ApiConnection",
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_capitalintakecopilot']['connectionId']"
+                    }
+                  },
+                  "method": "get",
+                  "path": "/requests/@{encodeURIComponent(items('For_each_request')?['id'])}/status",
+                  "headers": {
+                    "X-User-Id": "@parameters('ServiceUserId')"
+                  }
+                }
+              },
+              "Lookup_approver_for_level": {
+                "type": "ApiConnection",
+                "runAfter": {
+                  "Get_status": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+                    }
+                  },
+                  "method": "get",
+                  "path": "/api/data/v9.1/cic_doaapprovers",
+                  "queries": {
+                    "$filter": "cic_level eq '@{items('For_each_request')?['required_doa_level']}' and statecode eq 0",
+                    "$top": 1
+                  }
+                }
+              },
+              "Record_card_sent": {
+                "type": "ApiConnection",
+                "runAfter": {
+                  "Lookup_approver_for_level": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+                    }
+                  },
+                  "method": "post",
+                  "path": "/api/data/v9.1/cic_approvals",
+                  "body": {
+                    "cic_requestid": "@{items('For_each_request')?['id']}",
+                    "cic_status": "card_sent",
+                    "cic_approverupn": "@{first(body('Lookup_approver_for_level')?['value'])?['cic_upn']}",
+                    "cic_amount": "@items('For_each_request')?['approval_amount']",
+                    "cic_doalevel": "@{items('For_each_request')?['required_doa_level']}"
+                  }
+                }
+              },
+              "Post_adaptive_card_and_wait": {
+                "type": "ApiConnectionWebhook",
+                "runAfter": {
+                  "Record_card_sent": [
+                    "Succeeded"
+                  ]
+                },
+                "limit": {
+                  "timeout": "P7D"
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_teams']['connectionId']"
+                    }
+                  },
+                  "path": "/flowbot/actions/flowcontinuation/recipienttypes/user/$subscriptions",
+                  "body": {
+                    "body": {
+                      "messageBody": "@{replace(string(variables('CardTemplate')), '${requestId}', items('For_each_request')?['id'])}",
+                      "recipient": {
+                        "to": "@{first(body('Lookup_approver_for_level')?['value'])?['cic_upn']}"
+                      },
+                      "updateMessage": "Thanks, your decision has been submitted.",
+                      "shouldUpdateCard": true
+                    },
+                    "notificationUrl": "@{listCallbackUrl()}"
+                  }
+                }
+              },
+              "Map_responder_to_user_id": {
+                "type": "ApiConnection",
+                "runAfter": {
+                  "Post_adaptive_card_and_wait": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+                    }
+                  },
+                  "method": "get",
+                  "path": "/api/data/v9.1/cic_doaapprovers",
+                  "queries": {
+                    "$filter": "cic_upn eq '@{body('Post_adaptive_card_and_wait')?['responder']?['userPrincipalName']}'",
+                    "$top": 1
+                  }
+                }
+              },
+              "Record_decision_in_API": {
+                "type": "ApiConnection",
+                "runAfter": {
+                  "Map_responder_to_user_id": [
+                    "Succeeded"
+                  ]
+                },
+                "inputs": {
+                  "host": {
+                    "connection": {
+                      "name": "@parameters('$connections')['shared_capitalintakecopilot']['connectionId']"
+                    }
+                  },
+                  "method": "post",
+                  "path": "/requests/@{encodeURIComponent(items('For_each_request')?['id'])}/decision",
+                  "headers": {
+                    "X-User-Id": "@{first(body('Map_responder_to_user_id')?['value'])?['cic_userid']}"
+                  },
+                  "body": {
+                    "decision": "@{body('Post_adaptive_card_and_wait')?['data']?['decision']}",
+                    "comment": "@{body('Post_adaptive_card_and_wait')?['data']?['comment']}"
+                  }
+                }
+              },
+              "Decision_denied": {
+                "type": "If",
+                "runAfter": {
+                  "Record_decision_in_API": [
+                    "Succeeded",
+                    "Failed"
+                  ]
+                },
+                "expression": {
+                  "equals": [
+                    "@outputs('Record_decision_in_API')?['statusCode']",
+                    403
+                  ]
+                },
+                "actions": {
+                  "Notify_channel_of_denial": {
+                    "type": "ApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connection": {
+                          "name": "@parameters('$connections')['shared_teams']['connectionId']"
+                        }
+                      },
+                      "method": "post",
+                      "path": "/v3/beta/teams/@{parameters('TeamsGroupId')}/channels/@{parameters('TeamsChannelId')}/messages",
+                      "body": {
+                        "body": {
+                          "contentType": "html",
+                          "content": "Decision on @{items('For_each_request')?['id']} was denied by policy: @{body('Record_decision_in_API')?['detail']?['reason']}"
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "actions": {
+                    "Update_approval_row": {
+                      "type": "ApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connection": {
+                            "name": "@parameters('$connections')['shared_commondataserviceforapps']['connectionId']"
+                          }
+                        },
+                        "method": "patch",
+                        "path": "/api/data/v9.1/cic_approvals(@{first(body('Find_existing_approval_row')?['value'])?['cic_approvalid']})",
+                        "body": {
+                          "cic_status": "@{body('Post_adaptive_card_and_wait')?['data']?['decision']}",
+                          "cic_comment": "@{body('Post_adaptive_card_and_wait')?['data']?['comment']}"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "actions": {}
+            }
+          }
+        }
+      }
+    },
+    "outputs": {}
+  }
+}

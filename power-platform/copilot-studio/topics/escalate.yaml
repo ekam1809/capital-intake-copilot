@@ -1,0 +1,48 @@
+# Copilot Studio topic — Escalate to a human (also reached when someone asks the agent to approve).
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Escalate
+    triggerQueries:
+      - talk to a person
+      - escalate this
+      - I need a human
+      - approve this for me
+      - this is urgent, who can approve
+
+  actions:
+    - kind: SendActivity
+      id: explain
+      activity: I can't approve or speed past the approval workflow. I can notify the capital planning team so a person can help.
+
+    - kind: Question
+      id: askId
+      variable: Topic.RequestId
+      prompt: Which request is this about? (CPR-..., or say "none")
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askReason
+      variable: Topic.Reason
+      prompt: Briefly, what do you need help with?
+      entity: StringPrebuiltEntity
+
+    # Hand-off: posts to the Capital Planning Teams channel via a Power Automate flow.
+    - kind: InvokeFlowAction
+      id: notifyTeam
+      flowId: REPLACE-WITH-ESCALATION-FLOW-ID
+      input:
+        binding:
+          requestId: =Topic.RequestId
+          reason: =Topic.Reason
+          requester: =System.User.DisplayName
+      output: {}
+
+    - kind: SendActivity
+      id: confirm
+      activity: Thanks. The capital planning team has been notified and will follow up with you directly.
+
+    - kind: EndConversation
+      id: end

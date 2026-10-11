@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Gateway API key",
+          "description": "API key issued for the Capital Intake Copilot gateway (stored in Key Vault).",
+          "tooltip": "Provide your gateway API key",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0B5394",
+    "capabilities": [],
+    "publisher": "Capital Intake Copilot",
+    "stackOwner": "Capital Intake Copilot",
+    "policyTemplateInstances": []
+  }
+}

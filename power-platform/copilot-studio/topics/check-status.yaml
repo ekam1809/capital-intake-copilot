@@ -1,0 +1,60 @@
+# Copilot Studio topic — Check request status.
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Check request status
+    triggerQueries:
+      - what's the status of my request
+      - check status of CPR-
+      - where is my AFE
+      - has my capital request been approved
+      - who needs to approve my request
+
+  actions:
+    - kind: Question
+      id: askId
+      variable: Topic.RequestId
+      prompt: What's the request ID? (starts with CPR-)
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: RegexEntity
+          pattern: CPR-[A-Z0-9]{8}
+
+    - kind: InvokeConnectorAction
+      id: getStatus
+      connectionReference: cr_capitalintakecopilot
+      connectionProperties:
+        mode: Invoker
+      operationId: GetRequestStatus
+      input:
+        binding:
+          X-User-Id: =System.User.Id
+          request_id: =Topic.RequestId
+      output:
+        binding:
+          state: Topic.State
+          required_doa_level: Topic.Level
+          risk_band: Topic.RiskBand
+          approval_amount: Topic.Amount
+          open_exceptions: Topic.Exceptions
+
+    - kind: SendActivity
+      id: sayStatus
+      activity: |-
+        **{Topic.RequestId}** is **{Topic.State}**.
+        Amount incl. contingency: ${Text(Topic.Amount, "#,##0")} | Risk: {Topic.RiskBand} | Approval level required: {Topic.Level}
+
+    - kind: ConditionGroup
+      id: anyExceptions
+      conditions:
+        - id: hasExceptions
+          condition: =CountRows(Topic.Exceptions) > 0
+          actions:
+            - kind: SendActivity
+              id: listExceptions
+              activity: |-
+                Open items:
+                {Concat(Topic.Exceptions, "- " & rule_id & ": " & message, Char(10))}
