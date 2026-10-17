@@ -1,0 +1,199 @@
+# Evidence Q&A evaluation set.
+# expected_docs: any of these doc_ids counts as a retrieval hit (first match sets the reciprocal rank).
+# answer_keywords: facts a correct answer must contain (case-insensitive substring match).
+questions:
+  # --- project closeouts: cost & schedule --------------------------------------------------
+  - id: Q01
+    question: What caused the cost overrun on the Station 7 Unit 1 compressor replacement?
+    expected_docs: [PRJ-CLS-0101]
+    answer_keywords: [late delivery, crane]
+  - id: Q02
+    question: What was the final cost of the Station 7 Unit 1 compressor replacement?
+    expected_docs: [PRJ-CLS-0101]
+    answer_keywords: ["21.2 million"]
+  - id: Q03
+    question: How long was the actual outage for the Station 7 Unit 1 replacement compared to plan?
+    expected_docs: [PRJ-CLS-0101]
+    answer_keywords: ["34 days", "21 days"]
+  - id: Q04
+    question: Why did the Station 5 Unit 3 overhaul come in under budget?
+    expected_docs: [PRJ-CLS-0102]
+    answer_keywords: [gas generator core]
+  - id: Q05
+    question: What caused the overrun on the Station 3 Unit 2 compressor replacement?
+    expected_docs: [PRJ-CLS-0103]
+    answer_keywords: [soft soils]
+  - id: Q06
+    question: What did teardown reveal during the Station 11 Unit 1 overhaul?
+    expected_docs: [PRJ-CLS-0104]
+    answer_keywords: [bearing housing]
+  - id: Q07
+    question: How did the Station 12 Unit 2 overhaul finish under budget?
+    expected_docs: [PRJ-CLS-0105]
+    answer_keywords: [aftercooler]
+  - id: Q08
+    question: How many additional excavations were needed in the Medicine Hat Mainline Segment 2 integrity dig program?
+    expected_docs: [PRJ-CLS-0106]
+    answer_keywords: [three additional]
+  - id: Q09
+    question: What dig contingency is recommended for integrity programs driven by in-line inspection?
+    expected_docs: [PRJ-CLS-0106]
+    answer_keywords: [twenty percent]
+  - id: Q10
+    question: What stopped work for nineteen days on the Slave Lake Lateral Sawridge Creek crossing replacement?
+    expected_docs: [PRJ-CLS-0107, INC-2021-004]
+    answer_keywords: [frac-out]
+  - id: Q11
+    question: Why was the Rocky Mountain House Meter Station upgrade cheaper than estimated?
+    expected_docs: [PRJ-CLS-0108]
+    answer_keywords: [master service agreement]
+  - id: Q12
+    question: What offset higher electrical contractor rates on the Station 9 compression expansion?
+    expected_docs: [PRJ-CLS-0109]
+    answer_keywords: [steel pricing]
+  - id: Q13
+    question: Why did the Station 16 Unit 1 overhaul cost more and take longer than planned?
+    expected_docs: [PRJ-CLS-0110]
+    answer_keywords: [obsolete]
+  - id: Q14
+    question: What lesson was learned about units older than forty years on the Station 16 overhaul?
+    expected_docs: [PRJ-CLS-0110]
+    answer_keywords: [replacement instead of repeated overhaul]
+  - id: Q15
+    question: What additional work was installed after commissioning the Station 5 Unit 1 replacement?
+    expected_docs: [PRJ-CLS-0111]
+    answer_keywords: [noise attenuation]
+  - id: Q16
+    question: What lesson was learned about ordering long-lead turbine packages?
+    expected_docs: [PRJ-CLS-0101]
+    answer_keywords: [limited notice to proceed]
+  # --- incidents --------------------------------------------------------------------------
+  - id: Q17
+    question: What vibration level did Station 7 Unit 2 reach when it tripped in March 2023?
+    expected_docs: [INC-2023-017]
+    answer_keywords: ["11.2 mm/s"]
+  - id: Q18
+    question: What was the root cause of the Station 7 Unit 2 high vibration trip?
+    expected_docs: [INC-2023-017]
+    answer_keywords: [foundation settlement]
+  - id: Q19
+    question: Within how many months should Station 7 Unit 2 be replaced or rebuilt according to the incident report?
+    expected_docs: [INC-2023-017]
+    answer_keywords: ["36 months"]
+  - id: Q20
+    question: What caused the high discharge temperature alarm on Station 12 Unit 1?
+    expected_docs: [INC-2022-009]
+    answer_keywords: [fouling]
+  - id: Q21
+    question: How much drilling fluid was released at Sawridge Creek?
+    expected_docs: [INC-2021-004]
+    answer_keywords: [4 cubic metres]
+  - id: Q22
+    question: Why did the dry gas seal fail on Station 11 Unit 2?
+    expected_docs: [INC-2024-002]
+    answer_keywords: ["61,000 hours"]
+  # --- regulatory --------------------------------------------------------------------------
+  - id: Q23
+    question: What night-time noise level was predicted at the nearest residence in the Station 7 Unit 1 application?
+    expected_docs: [CER-APP-2019-031]
+    answer_keywords: [38 dBA]
+  - id: Q24
+    question: What does Condition 3 of the Station 7 Unit 1 replacement decision require?
+    expected_docs: [CER-DEC-2019-044]
+    answer_keywords: [noise survey]
+  - id: Q25
+    question: When is instream work prohibited at Sawridge Creek?
+    expected_docs: [CER-DEC-2021-012, ENV-SLL-2020]
+    answer_keywords: [April 16, July 15]
+  - id: Q26
+    question: What must be in place before drilling begins on the Slave Lake Lateral crossing?
+    expected_docs: [CER-DEC-2021-012]
+    answer_keywords: [contingency plan]
+  - id: Q27
+    question: Which regulatory conditions remain open on Station 9?
+    expected_docs: [CER-DEC-2023-019]
+    answer_keywords: [Condition 8, Condition 9]
+  - id: Q28
+    question: How much would emissions increase from the Station 9 compression expansion?
+    expected_docs: [CER-APP-2023-008]
+    answer_keywords: ["45,000 tonnes"]
+  - id: Q29
+    question: What night-time sound level was measured near Drumheller in the 2024 noise survey?
+    expected_docs: [CER-COMP-2024-003]
+    answer_keywords: [41 dBA]
+  - id: Q30
+    question: What did Prairie Gas Transmission commit to regarding the Unit 2 noise exceedance?
+    expected_docs: [CER-COMP-2024-003]
+    answer_keywords: [rebuild or replacement]
+  # --- environmental ------------------------------------------------------------------------
+  - id: Q31
+    question: Which species at risk nests near the Medicine Hat Mainline Segment 2 dig sites?
+    expected_docs: [ENV-MH2-2022]
+    answer_keywords: [burrowing owl]
+  - id: Q32
+    question: Are there watercourse crossings or wetlands affected by the Station 7 Unit 2 replacement?
+    expected_docs: [ENV-STN07-2024]
+    answer_keywords: [no watercourse crossings]
+  - id: Q33
+    question: How much wetland is in the Sawridge Creek crossing work area?
+    expected_docs: [ENV-SLL-2020]
+    answer_keywords: [1.2 hectares]
+  # --- engineering & facilities ------------------------------------------------------------
+  - id: Q34
+    question: What is the estimated cost of replacing Station 7 Unit 2 with a new 15 MW unit?
+    expected_docs: [ENG-STN07-2024]
+    answer_keywords: ["$24 million"]
+  - id: Q35
+    question: Why does engineering recommend Option B for Station 7 Unit 2?
+    expected_docs: [ENG-STN07-2024]
+    answer_keywords: [foundation settlement]
+  - id: Q36
+    question: What pipe grade and wall thickness is Medicine Hat Mainline Segment 2?
+    expected_docs: [ENG-MH2-2021]
+    answer_keywords: [X65, 11.1 mm]
+  - id: Q37
+    question: What is the MAOP at the Drumheller Compressor Station?
+    expected_docs: [STN-07]
+    answer_keywords: ["9,930 kPa"]
+  - id: Q38
+    question: When was the Peace River Compressor Station commissioned?
+    expected_docs: [STN-16]
+    answer_keywords: ["1975"]
+  - id: Q39
+    question: How many compressor units does Station 12 have and how large are they?
+    expected_docs: [STN-12]
+    answer_keywords: ["3", "12 MW"]
+  - id: Q40
+    question: What does the Station 12 cooling assessment recommend adding?
+    expected_docs: [ENG-STN12-2023]
+    answer_keywords: [aftercooler bay]
+  # --- policy -------------------------------------------------------------------------------
+  - id: Q41
+    question: What is the minimum estimate class for a full-funding AFE of $5 million or more?
+    expected_docs: [POL-CAP-001]
+    answer_keywords: [Class 3]
+  - id: Q42
+    question: What is the approval limit for a Vice President under the delegation of authority?
+    expected_docs: [POL-CAP-001]
+    answer_keywords: [$10 million]
+  - id: Q43
+    question: What contingency is typical for a Class 4 estimate?
+    expected_docs: [POL-CAP-001]
+    answer_keywords: [20%]
+  - id: Q44
+    question: When is a regulator application normally needed for compressor work?
+    expected_docs: [POL-REG-002]
+    answer_keywords: [different power rating]
+  - id: Q45
+    question: How much lead time should be planned for a facility application with engagement?
+    expected_docs: [POL-REG-002]
+    answer_keywords: [nine to twelve months]
+  # --- knowledge-graph alias questions (facility named by alias only) ------------------------
+  - id: Q46
+    question: What incidents have occurred at the Grande Prairie Compressor Station?
+    expected_docs: [INC-2022-009]
+    answer_keywords: [discharge temperature]
+  - id: Q47
+    question: What gas leak occurred at the Whitecourt Compressor Station?
+    expected_docs: [INC-2024-002]
+    answer_keywords: [dry gas seal]

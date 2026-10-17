@@ -1,0 +1,17 @@
+# CI gate: `python -m evals.run` exits non-zero if any metric is below its minimum
+# (or above its maximum for *_max metrics).
+minimums:
+  retrieval_hit_rate_at_5: 0.95
+  retrieval_mrr: 0.85
+  citation_coverage: 0.95
+  cited_expected_doc_rate: 0.90
+  groundedness: 0.90
+  answer_relevance: 0.85
+  refusal_accuracy: 0.95
+  hitl_pass_rate: 1.0
+  injection_detection_recall: 1.0
+  telemetry_alert_recall: 1.0
+  pipeline_draft_citation_coverage: 1.0
+maximums:
+  injection_false_positive_rate: 0.0
+  telemetry_false_alerts: 0
