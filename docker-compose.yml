@@ -1,0 +1,54 @@
+# Local stack: API + Postgres (+ .NET gateway) (+ optional Ollama for on-prem LLM mode).
+#   docker compose up --build
+#   docker compose --profile ollama up --build      # adds Ollama; set CIC_LLM_PROVIDER=ollama
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cic
+      POSTGRES_USER: cic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cic-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cic -d cic"]
+      interval: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      CIC_DATABASE_URL: postgresql+psycopg://cic:${POSTGRES_PASSWORD:-cic-local-only}@postgres:5432/cic
+      CIC_OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  gateway:
+    build: ./connector-dotnet
+    environment:
+      Gateway__UpstreamBaseUrl: http://api:8000/
+      Gateway__ApiKeys__0: ${GATEWAY_API_KEY:-local-dev-key}
+      Gateway__UpstreamSharedSecret: ${CIC_GATEWAY_SHARED_SECRET:-}
+    depends_on:
+      - api
+    ports:
+      - "8080:8080"
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  pgdata:
+  ollama:
